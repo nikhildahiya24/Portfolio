@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Dahiya | Cybersecurity Innovator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Cyber-inspired color palette */
+        :root {
+            --cyber-blue: #0cf;
+            --cyber-green: #0f0;
+            --cyber-purple: #939;
+            --dark-bg: #111;
+            --darker-bg: #000;
+            --light-text: #fff;
+            --accent-orange: #f90;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--darker-bg);
+            color: var(--light-text);
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 204, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 60%, rgba(0, 255, 0, 0.05) 0%, transparent 20%);
+        }
+        
+        /* Matrix rain background effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        /* Header with glitch effect */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .glitch-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch {
+            font-size: 4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--light-text);
+            letter-spacing: 3px;
+            z-index: 1;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .glitch::before {
+            color: var(--cyber-blue);
+            animation: glitch-effect 3s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+        
+        .glitch::after {
+            color: var(--cyber-green);
+            animation: glitch-effect 2s infinite;
+            clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+        }
+        
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--cyber-blue);
+            text-shadow: 0 0 10px var(--cyber-blue);
+        }
+        
+        /* Main container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hexagon skill grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .skill-hex {
+            position: relative;
+            width: 100%;
+            padding-bottom: 115.47%; /* = width / 0.866 */
+            background: linear-gradient(145deg, rgba(0, 204, 255, 0.1), rgba(0, 255, 0, 0.1));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .skill-hex:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, rgba(0, 204, 255, 0.2), rgba(0, 255, 0, 0.2));
+            box-shadow: 0 0 20px var(--cyber-blue);
+        }
+        
+        .skill-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 80%;
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+            color: var(--cyber-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-name {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        /* Interactive timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 3rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--cyber-blue), var(--cyber-green));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.5s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-left: auto;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-right: auto;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--cyber-green);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-date {
+            color: var(--cyber-green);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            color: var(--cyber-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Project showcase */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .project-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--cyber-purple);
+            border-radius: 5px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(153, 51, 153, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(153, 51, 153, 0.5);
+        }
+        
+        .project-title {
+            color: var(--cyber-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--cyber-purple);
+            padding-bottom: 0.5rem;
+        }
+        
+        .project-desc {
+            margin-bottom: 1rem;
+        }
+        
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tool-tag {
+            background: rgba(0, 204, 255, 0.1);
+            color: var(--cyber-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact section */
+        .contact {
+            text-align: center;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-top: 1px solid var(--cyber-blue);
+            border-bottom: 1px solid var(--cyber-blue);
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--cyber-blue);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            background: rgba(0, 204, 255, 0.1);
+            box-shadow: 0 0 15px var(--cyber-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--cyber-blue);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 40px);
+                margin-left: 40px;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                margin-left: 40px;
+            }
+            
+            .timeline-item:nth-child(odd)::after {
+                left: -10px;
+                right: auto;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix rain background -->
+    <canvas class="matrix-bg" id="matrixCanvas"></canvas>
+
+    <header>
+        <div class="container">
+            <div class="glitch-container">
+                <h1 class="glitch" data-text="Nikhil Dahiya">Nikhil Dahiya</h1>
+            </div>
+            <p class="tagline">Cybersecurity Specialist & Analyst – Securing Digital Environments</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="skills">
+            <h2>Cyber Defense Arsenal</h2>
+            <div class="skills-grid">
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-shield-alt"></i>
+                        <p class="skill-name">SIEM/SOAR, Firewalls and TCP/IP</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-cloud"></i>
+                        <p class="skill-name">Microsoft Azure Sentinel</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-code"></i>
+                        <p class="skill-name">Python & KQL</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-network-wired"></i>
+                        <p class="skill-name">Network Security, OWASP Top 10</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-bug"></i>
+                        <p class="skill-name">Threat Hunting, Vulnerability Assessment and Security Monitoring</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-lock"></i>
+                        <p class="skill-name">Cryptography</p>
+                    </div>
+                </div>
+                <div class="skill-hex">
+                    <div class="skill-content">
+                        <i class="skill-icon fas fa-lock"></i>
+                        <p class="skill-name">VMware, Splunk, QRadar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <h2>Cyber Journey Timeline</h2>
+            <div class="timeline-item">
+                <p class="timeline-date">Mar 2024 – Aug 2024</p>
+                <h3 class="timeline-title">SOC Analyst Intern</h3>
+                <p>Pal Mohan Electronics Pvt. Ltd.</p>
+                <p>During my internship as a SOC Analyst at Pal Mohan Electronics, I resolved over 150 security incidents using tools like QRadar, Splunk, and Azure Sentinel.
+                 I improved alert accuracy by 35% and reduced critical system vulnerabilities by 60%. I also led the development of an automated SOC dashboard that cut response times by 40% and helped create standardized incident response procedures aligned with NIST and MITRE ATT&CK standards, boosting team efficiency.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">Oct 2023 – Dec 2023</p>
+                <h3 class="timeline-title">Cyber Security Analyst Intern</h3>
+                <p>Prerna Technologies Pvt. Ltd.</p>
+                <p>At Prerna Technologies, I conducted vulnerability scans on 25+ endpoints, identified critical exposures, and facilitated risk remediation. I also developed a cybersecurity training session, boosting phishing awareness by 60%.
+                   Additionally, I coordinated log analysis and incident remediation, gaining hands-on experience with ISO 27001, ISO 21434, and internal security frameworks.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">Aug 2024 – Aug 2025</p>
+                <h3 class="timeline-title">MSc Cybersecurity</h3>
+                <p>Arden University, Berlin</p>
+                <p>Secured First Division in the Academics</p>
+                <p>Studied IT Security, Network Security, Digital Forensics, and Cloud Infrastructure.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-date">Aug 2019 – Aug 2023</p>
+                <h3 class="timeline-title">BTech Computer Science</h3>
+                <p>GGSIPU, New Delhi</p>
+                <p> Secure Distiction in the Academics</p>
+                <p>Studied DBMS, Data Structures, Python, and Information Security.</p>
+            </div>
+        </section>
+
+        <section class="projects">
+            <h2>Cyber Operations</h2>
+            <div class="project-card">
+                <h3 class="project-title">SOC Dashboard Automation</h3>
+                <p class="project-desc">Python-powered dashboard integrating Azure Sentinel for real-time monitoring and automated incident prioritization.</p>
+                <div class="project-tools">
+                    <span class="tool-tag">Python</span>
+                    <span class="tool-tag">Azure Sentinel</span>
+                    <span class="tool-tag">KQL</span>
+                    <span class="tool-tag">GitHub</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3 class="project-title">Public Wi-Fi Security Research</h3>
+                <p class="project-desc">Investigated vulnerabilities in public Wi-Fi by simulating MITM attacks, proving HTTP is 3× more vulnerable than HTTPS.</p>
+                <div class="project-tools">
+                    <span class="tool-tag">Research</span>
+                    <span class="tool-tag">Network Analysis</span>
+                    <span class="tool-tag">Security Testing</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2>Initiate Connection</h2>
+            <div class="contact-links">
+                <a href="mailto:nikhildahiya2407@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="tel:+4917662238424" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    <span>+49 176 62238424</span>
+                </a>
+                <a href="https://github.com/nikhildahiya24" target="_blank" class="contact-link">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://linkedin.com/in/-nikhil-dahiya" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>© 2023 Nikhil Dahiya | Cybersecurity Professional</p>
+        <p>Germaniastr. 150a, Berlin, Germany</p>
+    </footer>
+
+    <script>
+        // Matrix background effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const letters = '01010101';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        
+        const drops = [];
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0F0';
+            ctx.font = `${fontSize}px monospace`;
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 33);
+        
+        // Timeline animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        
+        function checkTimelineItems() {
+            timelineItems.forEach(item => {
+                const itemTop = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(itemTop < windowHeight * 0.9) {
+                    item.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkTimelineItems);
+        window.addEventListener('load', checkTimelineItems);
+        
+        // Responsive canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
